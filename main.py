@@ -59,6 +59,9 @@ def validate(text: str) -> None:
     assert text.endswith("scarcity sits."), "closing contrast missing"
     found = [word for word in PERSONA_WORDS if word in text]
     assert len(found) >= 2, f"need >=2 persona words, found {found}"
+    # Tight-cap band: the call, the mechanism and the contrast all land
+    # inside 167 of 180 chars, with no room left for a hedge.
+    assert len(text) == 167, f"expected 167 chars, got {len(text)}"
 
 
 def main() -> None:
